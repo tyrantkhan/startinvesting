@@ -27,19 +27,32 @@ function reveal(behavior){
 addEventListener('hashchange',()=>reveal('auto'));
 // A box that opens over the page. Close it with its button, with Escape, or by clicking outside it.
 function box(name,label,html){
-  const d=Object.assign(document.createElement('dialog'),{className:name,innerHTML:html});d.setAttribute('aria-label',label);document.body.append(d);
-  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('form button'))d.close()});return d;
+  const d=Object.assign(document.createElement('dialog'),{className:name,innerHTML:html});let out;d.setAttribute('aria-label',label);document.body.append(d);
+  // Only a click that starts and ends outside counts, so dragging to select text doesn't close it.
+  const outside=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+  d.addEventListener('pointerdown',e=>{out=outside(e)});
+  d.addEventListener('click',e=>{if(e.target.closest('form button')||out&&outside(e))d.close()});
+  d.addEventListener('submit',e=>e.preventDefault());return d;
 }
-// Search. The box opens at once, and the engine loads the first time.
+// Search. The box opens at once and always empty, and the engine loads the first time.
 let ask;
 function search(){
+  if(ask?.open)return ask.close();
   if(!ask){
-    ask=box('ask','Search','<form>'+document.querySelector('[data-find] svg').outerHTML+'<input placeholder="Ask in your own words" aria-label="What do you want to know?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button">Close</button></form><div class="found"></div><p class="note">Search runs on your own device. What you type isn\'t sent anywhere.</p><p class="away" role="status"></p>');
-    ask.addEventListener('click',e=>{if(e.target.closest('.hits a')){ask.close();setTimeout(reveal,0,'auto')}});
-    import('./search.js').then(m=>m.start(ask),()=>{ask.querySelector('.found').innerHTML='<p>Search didn\'t load. Check your connection, then reload the page.</p>'});
+    ask=box('ask','Search','<form>'+document.querySelector('[data-find] svg').outerHTML+'<input placeholder="Ask in your own words" aria-label="What do you want to know?" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button">Close</button></form><div class="found"></div><p class="note">Search runs on your own device. What you type isn\'t sent anywhere.</p><p class="away" role="status"></p>');
+    ask.addEventListener('submit',()=>{ask.go=true}); // Enter, even if the engine isn't here yet
+    import('./search.js').then(m=>m.start(ask,()=>reveal('auto')),()=>{ask.querySelector('.found').innerHTML='<p>Search didn\'t load. Check your connection, then reload the page.</p>'});
   }
-  if(!ask.open)ask.showModal();const i=ask.querySelector('input');i.focus();i.select();
+  const i=ask.querySelector('input');i.value='';i.dispatchEvent(new Event('input'));ask.showModal();i.focus();
 }
+for(const b of document.querySelectorAll('[data-find]')){
+  b.addEventListener('click',search);
+  b.addEventListener('keydown',e=>{if(e.key.length===1&&e.key!==' '&&!e.metaKey&&!e.ctrlKey&&!e.altKey)search()}); // it looks like a box, so typing on it works too
+}
+addEventListener('keydown',e=>{
+  const k=e.key==='k'&&(e.metaKey||e.ctrlKey),slash=e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.closest?.('input,select,textarea,dialog,[data-find]');
+  if(k||slash){e.preventDefault();search()}
+});
 // The tip jar opens Ko-fi's own panel on the page. Nothing loads from Ko-fi until someone clicks, and the link still works without this.
 const jar=document.querySelector('.tip');let tips;
 jar?.addEventListener('click',e=>{
@@ -51,8 +64,6 @@ jar?.addEventListener('click',e=>{
   }
   tips.showModal();
 });
-for(const b of document.querySelectorAll('[data-find]'))b.addEventListener('click',search);
-addEventListener('keydown',e=>{const typing=e.target.closest?.('input,select,textarea');if(e.key==='k'&&(e.metaKey||e.ctrlKey)||e.key==='/'&&!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();search()}});
 if($('income')){
   const draw=()=>{
     const old=$('old-yes').checked,ans=old||$('old-no').checked,raw=$('income').value,st=$('status').value,yr=$('year').value,[a,b]=LIMITS[st][yr],s=$('say');

@@ -7,7 +7,7 @@
 const SPELL={hysa:'high yield savings account',hysas:'high yield savings accounts',voo:'us index fund',spym:'us index fund',splg:'us index fund',swppx:'us index fund',vti:'us index fund',ivv:'us index fund',spy:'us index fund',vxus:'world index fund',swisx:'world index fund',bnd:'bond fund',swagx:'bond fund',schd:'dividend fund',vym:'dividend fund',drip:'reinvest dividends',dca:'invest gradually',rmd:'required withdrawals retirement',rmds:'required withdrawals retirement',utma:'custodial account child',ugma:'custodial account child',sep:'self employed retirement',hsa:'health savings account',fsa:'health spending account',ein:'business tax number',tsp:'federal worker retirement plan',ira:'retirement account',iras:'retirement accounts',roth:'roth tax free retirement','401k':'job retirement plan','401ks':'job retirement plans','403b':'teacher nonprofit retirement plan','457b':'government worker retirement plan','529':'college savings plan','529s':'college savings plans',irs:'government tax agency',hr:'human resources department',obamacare:'health insurance marketplace',freelancer:'freelance self employed',freelancers:'freelance self employed',paycheck:'salary',paychecks:'salary',crypto:'digital currency',bitcoin:'digital currency',ethereum:'digital currency'};
 const STOP=new Set('a an and are as at be been but by can could did do does for from had has have how i if in into is it its just me my of on or our should so some than that the their them then there these they this to too up was we were what when where which who why will with would you your am im ive id dont doesnt didnt isnt arent cant wont whats hows get got go going want need like really actually please tell about any all also not no out one two three s t m ll ve re d'.split(' '));
 
-const clean=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/\b(401|403|457)\s*(?:\(\s*([kb])\s*\)|([kb])(?=s?\b))/g,(m,a,b,c)=>a+(b||c)).replace(/\bs\s*&\s*p\b/g,'sp').replace(/(\d),(?=\d{3})/g,'$1').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const clean=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/\b(401|403|457)[\s-]*(?:\(\s*([kb])\s*\)|([kb])(?=s?\b))/g,(m,a,b,c)=>a+(b||c)).replace(/\bs\s*(?:&|and|n)\s*p(?=\b|\d)\s*/g,'sp ').replace(/(\d),(?=\d{3})/g,'$1').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 export const words=t=>clean(t).match(/[a-z0-9]+/g)||[];
 // Cut endings off, so "taxes" meets "tax" and "investing" meets "invest".
 export const stem=w=>w.length<4||/\d/.test(w)?w:w.replace(/ies$/,'y').replace(/(ss|sh|ch|x)es$/,'$1').replace(/([^s])s$/,'$1').replace(/(..[^aeiou])(ing|ed)$/,'$1').replace(/(.)\1$/,'$1').replace(/(...)e$/,'$1');
@@ -66,20 +66,21 @@ function slip(a,b,max){
 }
 // Finish a half-typed last word, and fix slips like "dividens" and "vangaurd".
 function mend(q,x){
-  const list=words(q),half=/[a-z0-9]$/i.test(q),best=f=>{let b=-1;x.plain.forEach((w,i)=>{if(f(w)&&(b<0||x.often[i]>x.often[b]))b=i});return x.plain[b]};let fixed=false;
+  const list=words(q).slice(0,40),half=/[a-z0-9]$/i.test(q),best=f=>{let b=-1;x.plain.forEach((w,i)=>{if(f(w)&&(b<0||x.often[i]>x.often[b]))b=i});return x.plain[b]};let fixed=false;
   const out=list.map((w,i)=>{
-    if(w.length<3||STOP.has(w)||x.said.has(w))return w;
-    const end=half&&i===list.length-1&&best(p=>p.startsWith(w));if(end)return end;
+    if(STOP.has(w)||x.said.has(w))return w;
+    const last=half&&i===list.length-1,end=last&&w.length>2&&best(p=>p.startsWith(w));if(end)return end;
+    if(last&&(w.length<3||i&&w.length<5&&!x.m?.has(w)))return ''; // the start of a word: wait for the rest
     if(x.at.has(stem(w))||w.length<4||/\d/.test(w)||(x.m?x.m.has(w):!x.alone))return w; // alone: the table couldn't be loaded
     const f=best(p=>p.length>3&&slip(w,p,1))||w.length>8&&best(p=>p.length>6&&p[0]===w[0]&&slip(w,p,2));if(f)fixed=true;return f||w;
   });
-  return {list:out,fixed};
+  return {list:out.filter(Boolean),fixed};
 }
 
 export const MIX={ask:.8,second:.15,text:.3,word:.8,near:.7,from:.35,page:.4};
 export function find(q,x,n=6,k=MIX){
   const {list,fixed}=mend(q,x),N=x.spots.length,score=new Float32Array(N),keys=[...new Set(list.filter(w=>!STOP.has(w)))];
-  if(!list.length)return [];
+  if(!keys.length)return Object.assign([],{keys}); // nothing to go on yet, like "how do I"
   // By word.
   let total=0;
   for(const w of keys){
@@ -114,9 +115,9 @@ export function find(q,x,n=6,k=MIX){
   }
   return Object.assign(out,{fixed:fixed&&list.join(' '),keys:typed});
 }
-// The sentence to show: the one with the most of your words in it, then the closest in meaning.
+// The sentence to show: the one with the most of your words in it, not counting ones that are everywhere, like "money". Then the closest in meaning.
 function pick(s,keys,x){
   let best='',top=-1;
-  s.bits.forEach((t,i)=>{const has=stems(t),c=keys.reduce((a,w)=>a+(has.has(stem(w))?x.rare(w):0),0)*.3+(s.close?.[i]||0)-(i&&.12);if(c>top){top=c;best=t}});
+  s.bits.forEach((t,i)=>{const has=stems(t),c=keys.reduce((a,w)=>a+(has.has(stem(w))&&x.rare(w)>1.8?x.rare(w):0),0)*.3+(s.close?.[i]||0)-(i&&.12);if(c>top){top=c;best=t}});
   return best;
 }
