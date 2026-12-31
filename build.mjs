@@ -126,7 +126,7 @@ function stamp(file,...uses){
 }
 stamp('search.js','find.js','search.json','search-model.json');stamp('app.js','search.js');
 for(const f of fs.readdirSync('docs'))if(f.endsWith('.html'))stamp(f,'style.css','app.js');
-fs.writeFileSync('docs/CNAME','startinvesting.guide\n');fs.writeFileSync('docs/.nojekyll','');
+fs.writeFileSync('docs/CNAME','startinvesting.guide');fs.writeFileSync('docs/.nojekyll','');
 // Which pages to index, and which files not to bother with.
 fs.writeFileSync('docs/robots.txt',`User-agent: *\nAllow: /\nDisallow: /search.json\nDisallow: /search-model.json\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync('docs/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.entries(changed).map(([f,[,day]])=>`<url><loc>${SITE}/${f==='index'?'':f+'.html'}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`);
