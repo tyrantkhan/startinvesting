@@ -143,14 +143,15 @@ if($('vs')){
   document.querySelectorAll('input[name=now],input[name=later]').forEach(e=>e.addEventListener('change',draw));draw();
 }
 if($('when')){
-  const {start,path}=JSON.parse($('peakdata').textContent),n=path.length-1,max=560000,ten=x=>Math.round(x/10)*10;
+  // Everything is worked out for $10 a day. k is how many times that the reader puts in.
+  const {start,path}=JSON.parse($('peakdata').textContent),n=path.length-1,max=560000,to=(x,u)=>Math.round(x/u)*u;let k=1;
   const month=i=>new Date(Date.UTC(start,i,15)).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
   const show=i=>{
-    const [p,w]=path[i],g=ten(w)-p,up=g>=0,key=$('rgt').firstChild;
-    $('rd').textContent=month(i);$('rp').textContent=usd(p);$('rg').textContent=usd(Math.abs(g));$('rw').textContent=usd(ten(w));
+    const [p,w]=path[i],put=Math.round(p*k),worth=to(w*k,k<1?1:10),g=worth-put,up=g>=0,key=$('rgt').firstChild;
+    $('rd').textContent=month(i);$('rp').textContent=usd(put);$('rg').textContent=usd(Math.abs(g));$('rw').textContent=usd(worth);
     key.style.background=up?'var(--blue)':'var(--pink)';$('rgt').lastChild.textContent=up?'It grew by':'It was down by';
     $('at').style.left=i/n*100+'%';$('atw').style.bottom=w/max*100+'%';$('atp').style.bottom=p/max*100+'%';
-    $('when').setAttribute('aria-valuetext',`${month(i)}: put in ${usd(p)}, worth about ${usd(ten(w))}`);
+    $('when').setAttribute('aria-valuetext',`${month(i)}: put in ${usd(put)}, worth about ${usd(worth)}`);
   };
   const pick=e=>{const b=$('peak').getBoundingClientRect();return Math.max(0,Math.min(n,Math.round((e.clientX-b.left)/b.width*n)))};
   $('when').addEventListener('input',()=>show(+$('when').value));
@@ -158,6 +159,36 @@ if($('when')){
   $('peak').addEventListener('pointerdown',e=>{$('when').value=pick(e);show(pick(e))});
   $('peak').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)$('when').value=pick(e);show(pick(e))});
   $('peak').addEventListener('pointerleave',()=>show(+$('when').value));
-  show(+$('when').value);
+  // The amount. pages.mjs marks what follows it: data-each is the amount, data-sum a total for $10, and data-top the height of a chart.
+  const day=$('day'),all=q=>document.querySelectorAll(q),RUNGS=[1,2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,50,75,100,150,200,300,400,500,750,1000],MOST=RUNGS.at(-1);let now=10;
+  const cash=x=>x%1?'$'+x.toFixed(2):usd(x),about=(v,top=1e3)=>usd(to(v,Math.min(top,v<1e3?10:v<1e4?100:1e3)));
+  const set=x=>{
+    now=x;k=x/10;
+    for(const e of all('[data-each]'))e.textContent=cash(x);
+    for(const e of all('[data-sum]'))e.textContent=about(e.dataset.sum*k,+e.dataset.to);
+    for(const e of all('[data-top]')){
+      // Two or three lines at round numbers, clear of the top.
+      const top=e.dataset.top*k,ten=10**Math.floor(Math.log10(top)),gap=[5,2.5,2,1,.5,.25].map(s=>s*ten).find(s=>top*.96/s>=2);
+      let lines='';for(let t=gap;t<top*.96;t+=gap)lines+=`<div class="tick" style="bottom:${t/top*100}%"><span>${usd(t)}</span></div>`;
+      for(const t of e.querySelectorAll('.tick'))t.remove();
+      e.insertAdjacentHTML('afterbegin',lines);
+    }
+    const [put,worth]=path[n],year=x*365,limit=+$('fits').dataset.limit,mo=year/12;
+    $('peak').querySelector('svg').setAttribute('aria-label',`Chart: ${usd(put*k)} put in over 25 years grows to about ${about(worth*k)}`);
+    $('month').textContent=usd(to(mo,10**(Math.floor(Math.log10(mo))-1)));
+    $('fits').textContent=`${cash(x)} a day is ${usd(year)} a year. `+(year<=limit?`That fits inside the ${usd(limit)} a year you can put in a Roth IRA.`:`A Roth IRA takes up to ${usd(limit)} of that. The rest can go in your job's 401(k) or a regular account.`);
+    show(+$('when').value);
+  };
+  const fit=()=>{day.style.width=Math.max(1,day.value.length)+'ch'},write=x=>{day.value=x%1?x.toFixed(2):x;fit()};
+  const step=up=>{const x=up?RUNGS.find(r=>r>now):RUNGS.filter(r=>r<now).pop();if(x){write(x);set(x)}};
+  day.addEventListener('input',()=>{
+    const t=day.value.replace(/,(?=\d{0,2}$)/,'.').replace(/[^\d.]/g,''),x=Math.round(parseFloat(t)*100)/100;
+    if(x>MOST){write(MOST);set(MOST)}else{fit();if(x>0)set(x)} // half-typed or empty: wait
+  });
+  day.addEventListener('change',()=>write(now));
+  day.addEventListener('click',()=>day.select()); // so typing replaces it
+  day.addEventListener('keydown',e=>{if(e.key==='Enter')day.blur();if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();step(e.key==='ArrowUp')}});
+  $('less').addEventListener('click',()=>step(false));$('more').addEventListener('click',()=>step(true));
+  write(10);show(+$('when').value);
 }
 reveal('instant');

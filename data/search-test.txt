@@ -28,7 +28,7 @@ should i buy tesla | our-view* building-blocks#stocks buying-limits#does-it-matt
 can i beat the market | our-view* index#index-funds-keep-it-simple
 do i owe anything to the irs when i sell | brokerage* words#capital-gain etf-or-mutual-fund#do-etfs-get-rid-of-tax-completely
 will robinhood lock me out of buying | buying-limits* robinhood#can-limit-your-orders
-are my investments insured | brokerage#is-my-money-safe-if-the-company-goes-under index#what-if-the-company-goes-out-of-business
+are my investments insured | brokerage#is-my-money-safe-if-the-brokerage-goes-under index#what-if-the-brokerage-goes-out-of-business
 my employer matches what i put in | 401k* first-things#take-the-free-money-at-work accounts#your-jobs-account-up-to-the-match simple-ira#what-your-job-adds
 my boss doesn't have a retirement plan | 401k#what-if-my-job-doesnt-offer-anything
 i came into some money | all-at-once* index#is-now-a-bad-time-to-start
@@ -51,7 +51,7 @@ babysitting money | kid-roth*
 how do i send money from my checking account | company#connect-your-bank company#put-money-in-the-roth-ira company#put-money-in-the-traditional-ira
 do i need to pay someone to manage my money | index#do-i-need-a-financial-adviser fees#where-to-look
 vangaurd or fidelty | providers* vanguard* fidelity*
-which app should i use | providers* index#pick-a-company-2 roth-ira#pick-a-company
+which app should i use | providers* index#pick-a-brokerage-2 roth-ira#pick-a-brokerage
 how much would i have after 30 years | ten-a-day* our-view#what-it-can-add-up-to index#10-a-day-adds-up fees#10-000-left-alone-for-30-years
 inflation | ten-a-day#didnt-prices-go-up-too ten-a-day#what-about-30-years cash#is-it-bad-to-keep-more-cash-than-this
 how much can i add this year | roth-ira#how-much roth-ira#how-much-can-i-put-in 401k#how-much traditional-ira#how-much hsa#how-much accounts#all-of-them-side-by-side accounts#can-i-have-more-than-one trump-account#how-much-you-can-add
@@ -66,7 +66,7 @@ who gets my money when i pass away | brokerage#who-gets-it-if-you-die
 how often should i check my account | our-view#leave-it-alone what-to-buy#keeping-your-split
 savings account with good interest | cash* words#high-yield-savings-account
 what does rollover mean | words#rollover traditional-ira#a-rollover-ira-is-the-same-thing accounts#rollover-ira
-can i have iras at two different places | accounts#do-they-all-have-to-be-at-one-company accounts#can-i-have-more-than-one
+can i have iras at two different places | accounts#do-they-all-have-to-be-at-one-brokerage accounts#can-i-have-more-than-one
 both a roth and a 401k | accounts* roth-or-pretax* index#which-account-sounds-like-you
 i put in too much by mistake | accounts#what-if-i-put-money-in-the-wrong-ira
 pay taxes now or when i'm older | roth-or-pretax* accounts#roth-or-traditional roth-ira#is-a-roth-always-better 401k#next-roth-or-pre-tax
@@ -152,7 +152,7 @@ eligibility requirements to put money into roth | roth-ira*
 should i max my 401k and roth ira with an income of 120k | accounts* roth-or-pretax*
 next step after roth 401k is maxed out | accounts* 401k#already-filled-it mega-backdoor* roth-or-pretax#what-if-i-fill-the-whole-401k
 my employer offered me a 401k but he doesn't match a penny | brokerage#should-i-use-this-instead-of-a-401k-with-no-matc 401k*
-how can i open the roth ira | company#open-a-roth-ira company#open-a-roth-ira-here roth-ira#pick-a-company providers*
+how can i open the roth ira | company#open-a-roth-ira company#open-a-roth-ira-here roth-ira#pick-a-brokerage providers*
 should i max out my hsa before my taxable brokerage account | accounts* hsa*
 should i choose a roth 401k in my 20s | roth-or-pretax*
 i've heard of roth iras but why should i get one | roth-ira*

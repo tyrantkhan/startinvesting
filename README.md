@@ -1,6 +1,6 @@
 # Start Investing
 
-Source for [startinvesting.guide](https://startinvesting.guide), a plain, picture-led guide to picking an account, picking a company and buying a first index fund.
+Source for [startinvesting.guide](https://startinvesting.guide), a plain, picture-led guide to picking an account, picking a brokerage and buying a first index fund.
 
 ## Build
 
@@ -10,10 +10,10 @@ Needs Node 18 or newer. No packages to install.
 
 This writes the site to `docs/`, which GitHub Pages serves. Commit `docs/` along with your changes.
 
-## Add or update a company
+## Add or update a brokerage
 
 1. Copy a file in `data/` and fill it in.
-2. Check every step on the company's own site, then set `checked` to today's date.
+2. Check every step on the brokerage's own site, then set `checked` to today's date.
 3. Say in `unsure` which steps came from somewhere else.
 4. Add its id to `order` in `build.mjs`, and take it out of `soon`.
 5. Run the build.
@@ -22,10 +22,11 @@ This writes the site to `docs/`, which GitHub Pages serves. Commit `docs/` along
 
 - `accounts.mjs` holds the Account types section: its menu (`groups`), and a page for each account. The bar under the menu shows the other accounts in the same group.
 - `pages.mjs` holds the Learn pages, plus the cash page.
-- `build.mjs` holds the home page, the company pages, cards and words.
+- `build.mjs` holds the home page, the brokerage pages, cards and words.
 - `kit.mjs` holds the drawings and page parts they share.
+- On the $10 a day page, readers can change the $10. Wrap the amount in `each`, and any total worked out for $10 in `sum()`, so it follows along.
 
-To add an account, add its page and put it in `groups`. Keep that menu to accounts. A page about choosing or using one goes in `learn`, in `pages.mjs`. Which accounts each company has is under `has` in `data/<company>.json`.
+To add an account, add its page and put it in `groups`. Keep that menu to accounts. A page about choosing or using one goes in `learn`, in `pages.mjs`. Which accounts each brokerage has is under `has` in its file in `data/`.
 
 ## Search
 
@@ -50,7 +51,7 @@ After a change, run `node scripts/search-test.mjs`. It asks 260 questions and sh
 
 ## Refresh the cash rates
 
-The rates on the cash page live in `data/cash.json`. They move whenever the Federal Reserve changes its rate, so check them every few months, and change `checked` when you do. Averages come from the FDIC. Company rates come from each company's own page.
+The rates on the cash page live in `data/cash.json`. They move whenever the Federal Reserve changes its rate, so check them every few months, and change `checked` when you do. Averages come from the FDIC. Brokerage rates come from each one's own page.
 
 ## Yearly update
 
@@ -60,7 +61,7 @@ The IRS announces new limits each November. Change these:
 - `src/app.js`: the income limits (`LIMITS`), and `JOB` and `TOTAL` for the profit slider.
 - `accounts.mjs`: the Saver's Match table, the Roth IRA small print, and any deadline with a year in it.
 - `pages.mjs`: the income line on "Roth or pre-tax", and `TOTAL` and `OWN` on the super back door page. On the mutual fund page, check the share of funds that passed on gains and the two real examples.
-- `build.mjs`: the company steps name a tax year.
+- `build.mjs`: the brokerage steps name a tax year.
 
 Trump accounts are new, so reread that page against the IRS instructions for Form 4547 every few months.
 
