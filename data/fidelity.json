@@ -1,4 +1,4 @@
-{"id":"fidelity","name":"Fidelity","line":"No account fee, and it splits shares of most funds.","checked":"2026-12-30","fee":"$0","split":"Most US stocks and ETFs, from $1","good":"You want no fees to think about, or the 2% cash back card.",
+{"id":"fidelity","name":"Fidelity","line":"No account fee, and it splits shares of most funds.","checked":"2026-12-30","fee":"$0","split":"Most US stocks and ETFs, from $1","auto":"Stocks, ETFs and mutual funds","good":"You want no fees to think about, or the 2% cash back card.",
 "us":{"t":"SPYM","cost":"$0.20"},"world":{"t":"VXUS","cost":"$0.50"},"bonds":{"t": "BND", "cost": "$0.30"},"note":"Fidelity takes exact dollar amounts for these, so share price doesn't matter.",
 "openUrl":"https://www.fidelity.com/open-account/all-accounts","open":"Find the account on the list and click its \"Open an account\". New there? Choose \"Sign up, I'm new to Fidelity\".",
 "wait":"Several business days. Some people report about eight.","convert":"Click \"Transfer\", then move the full balance from the Traditional IRA to the Roth IRA. If asked about tax withholding, choose none.","convertHelp":"https://www.whitecoatinvestor.com/how-to-do-a-backdoor-roth-ira-at-fidelity/",
@@ -6,6 +6,6 @@
 "drip":["Open \"Accounts & Trade\", then \"Account Features\"","Go to \"Brokerage & Trading\", then \"Dividends and Capital Gains\"","Pick your Roth IRA","Choose \"Reinvest in Security\" for each fund, then \"Update\""],
 "watch":"Skip the managed version, called Fidelity Go, if you want to pick your own fund.",
 "limit":"Yes. Its IRA agreement says it can turn down any order.",
-"sources":[["Fidelity: Roth IRA","https://www.fidelity.com/ira/roth-ira"],["Fidelity: fractional shares","https://www.fidelity.com/trading/fractional-shares"],["Fidelity: pricing","https://www.fidelity.com/why-fidelity/pricing-fees"]],
+"sources":[["Fidelity: Roth IRA","https://www.fidelity.com/ira/roth-ira"],["Fidelity: fractional shares","https://www.fidelity.com/trading/fractional-shares"],["Fidelity: buying on a schedule","https://www.fidelity.com/trading/recurring-investments"],["Fidelity: pricing","https://www.fidelity.com/why-fidelity/pricing-fees"]],
 "unsure":"The conversion and reinvestment steps come from third-party guides.",
 "has":{"ira": true, "regular": true, "sep": true, "solo": true, "simple": true, "hsa": true, "s529": true, "kidroth": true, "utma": true}}

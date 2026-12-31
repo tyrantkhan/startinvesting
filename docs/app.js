@@ -41,7 +41,7 @@ function search(){
   if(!ask){
     ask=box('ask','Search','<form>'+document.querySelector('[data-find] svg').outerHTML+'<input placeholder="Ask in your own words" aria-label="What do you want to know?" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button">Close</button></form><div class="found"></div><p class="note">Search runs on your own device. What you type isn\'t sent anywhere.</p><p class="away" role="status"></p>');
     ask.addEventListener('submit',()=>{ask.go=true}); // Enter, even if the engine isn't here yet
-    import('./search.js?v=780e63fa').then(m=>m.start(ask,()=>reveal('auto')),()=>{ask.querySelector('.found').innerHTML='<p>Search didn\'t load. Check your connection, then reload the page.</p>'});
+    import('./search.js?v=f8abbe78').then(m=>m.start(ask,()=>reveal('auto')),()=>{ask.querySelector('.found').innerHTML='<p>Search didn\'t load. Check your connection, then reload the page.</p>'});
   }
   const i=ask.querySelector('input');i.value='';i.dispatchEvent(new Event('input'));ask.showModal();i.focus();
 }

@@ -44,7 +44,7 @@ export function start(box,reveal){
   }
   const arrived=()=>{if(!good||!busy)draw(true)};
   // The index is small and comes first, so words match right away. The part that understands meaning is about 1 MB, and follows.
-  load('search.json?v=304632b3').then(d=>{x=openIndex(d);arrived();
+  load('search.json?v=12ce22af').then(d=>{x=openIndex(d);arrived();
     return (navigator.connection?.saveData?Promise.reject():load('search-model.json?v=a61bc28a')).then(m=>learn(x,openModel(m))).catch(()=>{x.alone=true}).then(arrived);
   },()=>{lost=true;draw(true)});
   input.addEventListener('input',()=>draw());

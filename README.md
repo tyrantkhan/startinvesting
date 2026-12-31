@@ -2,6 +2,8 @@
 
 Source for [startinvesting.guide](https://startinvesting.guide), a plain, picture-led guide to picking an account, picking a brokerage and buying a first index fund.
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/X1N62D7GIT)
+
 ## Build
 
 Needs Node 18 or newer. No packages to install.
@@ -71,7 +73,7 @@ Trump accounts are new, so reread that page against the IRS instructions for For
 
 ## The tip jar
 
-The footer's tip jar opens Ko-fi's own panel, and only loads it when someone clicks. The address is `TIPS` in `build.mjs`.
+The footer's tip jar opens Ko-fi's own panel, and only loads it when someone clicks. The address is `TIPS` in `build.mjs`. The amount it starts at, $1, is set on Ko-fi, not here.
 
 ## Search engines
 
