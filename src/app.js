@@ -147,7 +147,7 @@ if($('when')){
   const {start,path}=JSON.parse($('peakdata').textContent),n=path.length-1,max=560000,to=(x,u)=>Math.round(x/u)*u;let k=1;
   const month=i=>new Date(Date.UTC(start,i,15)).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
   const show=i=>{
-    const [p,w]=path[i],put=Math.round(p*k),worth=to(w*k,k<1?1:10),g=worth-put,up=g>=0,key=$('rgt').firstChild;
+    const [p,w]=path[i],put=Math.round(p*k),worth=to(w*k,w*k<1e3?1:10),g=worth-put,up=g>=0,key=$('rgt').firstChild;
     $('rd').textContent=month(i);$('rp').textContent=usd(put);$('rg').textContent=usd(Math.abs(g));$('rw').textContent=usd(worth);
     key.style.background=up?'var(--blue)':'var(--pink)';$('rgt').lastChild.textContent=up?'It grew by':'It was down by';
     $('at').style.left=i/n*100+'%';$('atw').style.bottom=w/max*100+'%';$('atp').style.bottom=p/max*100+'%';
