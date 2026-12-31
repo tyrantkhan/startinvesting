@@ -28,6 +28,10 @@ This writes the site to `docs/`, which GitHub Pages serves. Commit `docs/` along
 
 To add an account, add its page and put it in `groups`. Keep that menu to accounts. A page about choosing or using one goes in `learn`, in `pages.mjs`. Which accounts each brokerage has is under `has` in its file in `data/`.
 
+## Visits
+
+Cloudflare Web Analytics counts visits without cookies, and the footer says so. The code for it is `VISITS` in `build.mjs`. The numbers are in the Cloudflare dashboard, under Observability, then Analytics, then Web analytics. If you swap it for something that sets cookies, change the footer too.
+
 ## Search
 
 Search runs in the visitor's browser, so it works on GitHub Pages and nothing they type leaves their device. It loads the first time someone opens it: about 60 KB for the index, then about 1 MB for the part that understands meaning.

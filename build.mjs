@@ -6,6 +6,8 @@ import accountPages,{groups,link as href} from './accounts.mjs';
 import buildSearch,{anchors} from './search.mjs';
 import {cash as disc,text,draw,jug,faq,YEL,INK} from './kit.mjs';
 const SITE='https://startinvesting.guide',REPO='https://github.com/tyrantkhan/startinvesting',TIPS='https://ko-fi.com/tyrantkhan';
+// Cloudflare Web Analytics counts visits, without cookies. This code isn't a secret: it's in every page.
+const VISITS='3b8cd792648146c594b435971c21f71c';
 const order=['vanguard','fidelity','schwab','robinhood'];
 const P=order.map(i=>JSON.parse(fs.readFileSync(`data/${i}.json`,'utf8')));
 const [tenPut,tenWorth]=JSON.parse(fs.readFileSync('data/ten-a-day.json','utf8')).path.at(-1).map((n,i)=>'$'+(i?Math.round(n/1000)*1000:n).toLocaleString('en-US'));
@@ -50,8 +52,8 @@ ${lost?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${u
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap"><link rel="stylesheet" href="style.css"><noscript><style>[data-find],.amt{display:none}</style></noscript></head><body>
 <nav class="main" aria-label="Main"><div class="bar">${nav.map(x=>x?item(x[0],x[1],file):menu(file)).join('')}${searchButton}</div></nav>${bar(file)}
 <main>${anchors(body)}</main>
-<footer class="band dark"><div class="in two"><div><p class="big">General education, not advice about your money.</p><a class="tip" href="${TIPS}"><svg viewBox="0 0 60 72" aria-hidden="true"><path d="M10 0h40v10H10z" fill="#fff"/><path d="M3 13h54v59H3z" fill="#ffd04f"/><path d="M47 13h10v59H47z" fill="#e8b32c"/><g fill="#ff5436"><circle cx="16" cy="60" r="7.5"/><circle cx="34" cy="60" r="7.5"/><circle cx="25" cy="46" r="7.5"/></g></svg><span>Did this help? <b>Here's the tip jar</b></span></a></div><p class="sm">This site isn't made by financial advisors, and it isn't connected to or paid by any company on it. Rules and websites change, so check the date on each page. If your situation is complicated, ask a tax pro. <a href="${REPO}/issues">Spotted a mistake?</a></p></div></footer>
-<script type="module" src="app.js"></script></body></html>
+<footer class="band dark"><div class="in two"><div><p class="big">General education, not advice about your money.</p><a class="tip" href="${TIPS}"><svg viewBox="0 0 60 72" aria-hidden="true"><path d="M10 0h40v10H10z" fill="#fff"/><path d="M3 13h54v59H3z" fill="#ffd04f"/><path d="M47 13h10v59H47z" fill="#e8b32c"/><g fill="#ff5436"><circle cx="16" cy="60" r="7.5"/><circle cx="34" cy="60" r="7.5"/><circle cx="25" cy="46" r="7.5"/></g></svg><span>Did this help? <b>Here's the tip jar</b></span></a></div><p class="sm">This site isn't made by financial advisors, and it isn't connected to or paid by any company on it. Rules and websites change, so check the date on each page. If your situation is complicated, ask a tax pro. We count visits with Cloudflare, without cookies. <a href="${REPO}/issues">Spotted a mistake?</a></p></div></footer>
+<script type="module" src="app.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${VISITS}"}'></script></body></html>
 `)}
 const grid=`<ul class="cards">${P.map(p=>`<li><a class="card" href="${p.id}.html"><b>${p.name}</b>${e(p.line)}</a></li>`).join('')}</ul>`;
 const recipe=draw(640,320,'An account, plus one fund, plus time',jug(14,20,160,230,YEL)+`<path d="M216 140v52M190 166h52M432 140v52M406 166h52" stroke="#fff" stroke-width="13"/>`+disc(324,166,74,'')+text(324,183,50,'VOO')+`<circle cx="546" cy="166" r="74" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M546 116v52l36 24" fill="none" stroke="${INK}" stroke-width="11"/><circle cx="546" cy="168" r="10" fill="#ff5436"/>`+text(94,300,30,'An account','#fff')+text(324,300,30,'One fund','#fff')+text(546,300,30,'Time','#fff'));
