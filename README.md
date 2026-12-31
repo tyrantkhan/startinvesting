@@ -8,7 +8,7 @@ Needs Node 18 or newer. No packages to install.
 
     node build.mjs
 
-This writes the site to `docs/`, which GitHub Pages serves. Commit `docs/` along with your changes.
+This writes the site to `docs/`, which GitHub Pages serves. Commit `docs/` along with your changes. Browsers keep files for ten minutes, so the build stamps each address (`style.css?v=...`) and visitors get new styles and code with the new page.
 
 ## Add or update a brokerage
 

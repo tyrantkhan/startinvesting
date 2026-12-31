@@ -115,6 +115,17 @@ page('404','Page not found','This page does not exist.',`<section class="band bl
 for(const f of ['style.css','app.js','search.js','find.js'])fs.copyFileSync('src/'+f,'docs/'+f);fs.copyFileSync('data/search-model.json','docs/search-model.json');
 // Search: every page, with its name and the part of the site it's in. Earlier pages win a tie.
 fs.writeFileSync('docs/search.json',buildSearch([['index','Start Investing'],['accounts','Account types'],...groups.flatMap(g=>[...(g.compare?[[g.compare,'Saving for a kid']]:[]),...g.pages.map(([f,n])=>[f,full(n)])]).map(p=>[...p,'Account types']),...learn.map(l=>[l[0],l[1],'Learn']),['providers','Brokerages'],...P.map(p=>[p.id,p.name,'Brokerages']),['cards','Cards'],['words','Words']],order));
+// Browsers hold on to a file for ten minutes. A stamp in its address changes when the file does, so a new page never gets old styles or code.
+function stamp(file,...uses){
+ let s=fs.readFileSync('docs/'+file,'utf8');
+ for(const f of uses){
+  const at=[`"${f}"`,`'${f}'`,`'./${f}'`].find(q=>s.includes(q));if(!at)throw Error(`docs/${file} doesn't load ${f}`);
+  s=s.replace(at,`${at.slice(0,-1)}?v=${createHash('sha1').update(fs.readFileSync('docs/'+f)).digest('hex').slice(0,8)}${at.at(-1)}`);
+ }
+ fs.writeFileSync('docs/'+file,s);
+}
+stamp('search.js','find.js','search.json','search-model.json');stamp('app.js','search.js');
+for(const f of fs.readdirSync('docs'))if(f.endsWith('.html'))stamp(f,'style.css','app.js');
 fs.writeFileSync('docs/CNAME','startinvesting.guide\n');fs.writeFileSync('docs/.nojekyll','');
 // Which pages to index, and which files not to bother with.
 fs.writeFileSync('docs/robots.txt',`User-agent: *\nAllow: /\nDisallow: /search.json\nDisallow: /search-model.json\n\nSitemap: ${SITE}/sitemap.xml\n`);

@@ -1,5 +1,5 @@
 // What happens inside the search box. app.js makes the box and loads this file the first time it's opened. The searching itself is in find.js.
-import {openIndex,openModel,learn,find,words,stem} from './find.js';
+import {openIndex,openModel,learn,find,words,stem} from './find.js?v=f4c14c20';
 const load=f=>fetch(f).then(r=>r.ok?r.json():Promise.reject(Error(f)));
 const TRY=['What if I quit my job?','Is it too late to start?','Money for a new baby','I sell my art','Can they stop me from buying?','I need it back in two years'];
 const el=(tag,props,...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n},line=(...t)=>el('p',{},...t);
@@ -44,8 +44,8 @@ export function start(box,reveal){
   }
   const arrived=()=>{if(!good||!busy)draw(true)};
   // The index is small and comes first, so words match right away. The part that understands meaning is about 1 MB, and follows.
-  load('search.json').then(d=>{x=openIndex(d);arrived();
-    return (navigator.connection?.saveData?Promise.reject():load('search-model.json')).then(m=>learn(x,openModel(m))).catch(()=>{x.alone=true}).then(arrived);
+  load('search.json?v=304632b3').then(d=>{x=openIndex(d);arrived();
+    return (navigator.connection?.saveData?Promise.reject():load('search-model.json?v=a61bc28a')).then(m=>learn(x,openModel(m))).catch(()=>{x.alone=true}).then(arrived);
   },()=>{lost=true;draw(true)});
   input.addEventListener('input',()=>draw());
   box.querySelector('form').addEventListener('submit',()=>{box.go=true;draw(true)});
