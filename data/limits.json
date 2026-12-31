@@ -1,0 +1,17 @@
+{
+  "_": "Yearly limits, as [2026, 2027]. IRS: irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500. HSA: Rev. Proc. 2026-24. Trump accounts: Form 4547 instructions.",
+  "ira": [7500, 7500], "ira50": [1100, 1100],
+  "job": [24500, 25500], "job50": [8000, 8500], "job60": [11250, 11750],
+  "total": [72000, 75000],
+  "simple": [17000, 17500], "simple50": [4000, 4000],
+  "hsa": [4400, 4500], "hsaFamily": [8750, 9000],
+  "gift": [19000, 20000],
+  "trump": [5000, 5000], "trumpJob": [2500, 2500],
+  "kidTax": [1350, 1400],
+  "noGainsTax": [49450, 51050],
+  "deduct": {
+    "single": [[81000, 91000], [83000, 93000]],
+    "you": [[129000, 149000], [133000, 153000]],
+    "spouse": [[242000, 252000], [250000, 260000]]
+  }
+}

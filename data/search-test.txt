@@ -1,0 +1,268 @@
+# Questions for scripts/search-test.mjs. Each line is a question, then every place that would be a good answer.
+# A * means anywhere on that page, and "company" means any of the company guides.
+
+# Everyday questions
+what happens to my 401k if i quit | 401k#when-you-leave-the-job 401k#leave-it-there 401k#move-it-to-your-new-jobs-plan 401k#move-it-to-an-ira
+i got laid off, what do i do with my retirement | 401k#when-you-leave-the-job 401k#leave-it-there 401k#move-it-to-your-new-jobs-plan 401k#move-it-to-an-ira 403b-457b#what-happens-when-i-leave
+how much cash do i need to begin | index#how-much-do-i-need-to-start
+i'm scared of losing everything | index#could-i-lose-all-of-it what-to-buy#it-will-drop-sometimes our-view#take-a-risk-you-can-live-with
+what if the stock market crashes | what-to-buy#it-will-drop-sometimes ten-a-day#it-wasnt-a-smooth-ride index#could-i-lose-all-of-it our-view#leave-it-alone what-to-buy#what-adding-bonds-does
+should i wait for prices to come down | index#is-now-a-bad-time-to-start all-at-once*
+is it too late for me | index#is-now-a-bad-time-to-start our-view#start-early-keep-adding ten-a-day#the-early-money-does-the-most 401k#is-anything-different-once-im-50
+money for my newborn | kids* trump-account* 529*
+government money for babies | trump-account*
+what if my kid doesn't go to university | 529#give-it-to-someone-else 529#move-some-to-their-roth-ira 529#take-it-out
+i make too much for a roth | roth-ira* mega-backdoor*
+backdoor | roth-ira* mega-backdoor* words#mega-backdoor-roth
+freelance illustrator retirement | sep-ira* solo-401k*
+i sell my art, how do i save for later | sep-ira* solo-401k* kid-roth* index#which-account-sounds-like-you
+best credit card for investing | cards*
+which card gives the most money back | cards*
+where should i keep my rainy day money | cash* words#emergency-fund first-things#fill-up-your-emergency-fund
+how big should my safety cushion be | cash* first-things#keep-a-small-cushion first-things#fill-up-your-emergency-fund words#emergency-fund
+should i pay my visa bill or invest | first-things#pay-off-expensive-debt index#should-i-pay-off-debt-first cards
+student loans | 401k#im-paying-off-student-loans-do-i-miss-the-match first-things#pay-off-expensive-debt index#should-i-pay-off-debt-first 529#what-counts-as-school
+difference between voo and spym | what-to-buy#same-thing-different-letters ten-a-day#is-this-voo-spym-or-swppx
+bitcoin | brokerage#trade-options-or-crypto our-view#want-to-pick-stocks-anyway
+should i buy tesla | our-view* building-blocks#stocks buying-limits#does-it-matter-for-you
+can i beat the market | our-view* index#index-funds-keep-it-simple
+do i owe anything to the irs when i sell | brokerage* words#capital-gain etf-or-mutual-fund#do-etfs-get-rid-of-tax-completely
+will robinhood lock me out of buying | buying-limits* robinhood#can-limit-your-orders
+are my investments insured | brokerage#is-my-money-safe-if-the-company-goes-under index#what-if-the-company-goes-out-of-business
+my employer matches what i put in | 401k* first-things#take-the-free-money-at-work accounts#your-jobs-account-up-to-the-match simple-ira#what-your-job-adds
+my boss doesn't have a retirement plan | 401k#what-if-my-job-doesnt-offer-anything
+i came into some money | all-at-once* index#is-now-a-bad-time-to-start
+invest it all now or slowly | all-at-once* words#dollar-cost-averaging
+penalty for taking it out early | 401k#taking-money-out roth-ira#taking-money-out roth-ira#when-can-i-take-money-out traditional-ira#taking-money-out traditional-ira#can-i-take-money-out-early-for-something-big sep-ira#taking-money-out simple-ira#taking-money-out simple-ira#leave-it-alone-for-two-years hsa#taking-money-out
+saving for a house | traditional-ira#can-i-take-money-out-early-for-something-big cash* accounts#when-the-order-changes
+dentist bill | hsa*
+does my health account money expire | hsa#do-i-lose-it-at-the-end-of-the-year
+i'm a teacher | 403b-457b* words#403b index#which-account-sounds-like-you
+i work for the post office | 403b-457b* accounts#tsp
+i'm in the army | 403b-457b#whats-the-tsp accounts#tsp
+what's the cheapest fund | fees* what-to-buy#same-thing-different-letters our-view#keep-costs-tiny company#why-these-funds-here
+hidden costs | fees* words#expense-ratio
+automatically buy more with my dividends | company#set-it-to-reinvest words#drip brokerage#reinvest-dividends dividends#in-a-roth-ira
+living off dividends when i'm old | dividends*
+surprise tax bill from my mutual fund | etf-or-mutual-fund* words#capital-gains-payout brokerage#buy-an-etf
+grandma wants to give my daughter money | kids* 529* utma* kid-roth#it-can-be-your-money
+my son has a summer job | kid-roth*
+babysitting money | kid-roth*
+how do i send money from my checking account | company#connect-your-bank company#put-money-in-the-roth-ira company#put-money-in-the-traditional-ira
+do i need to pay someone to manage my money | index#do-i-need-a-financial-adviser fees#where-to-look
+vangaurd or fidelty | providers* vanguard* fidelity*
+which app should i use | providers* index#pick-a-company-2 roth-ira#pick-a-company
+how much would i have after 30 years | ten-a-day* our-view#what-it-can-add-up-to index#10-a-day-adds-up fees#10-000-left-alone-for-30-years
+inflation | ten-a-day#didnt-prices-go-up-too ten-a-day#what-about-30-years cash#is-it-bad-to-keep-more-cash-than-this
+how much can i add this year | roth-ira#how-much roth-ira#how-much-can-i-put-in 401k#how-much traditional-ira#how-much hsa#how-much accounts#all-of-them-side-by-side accounts#can-i-have-more-than-one trump-account#how-much-you-can-add
+deadline for last year | roth-ira#last-day-to-add roth-ira#how-much-can-i-put-in traditional-ira#last-day-to-add hsa#last-day-to-add sep-ira#last-day-to-add kid-roth#last-day-to-add 401k#last-day-to-add solo-401k#last-day-to-add 529#last-day-to-add
+what paperwork do i give my accountant | company#at-tax-time-mention-form-8606 words#form-8606 mega-backdoor#at-tax-time-look-for-form-1099-r brokerage#at-tax-time sep-ira#tell-your-tax-software
+can i buy part of a share | company#buy-in-exact-dollars index#how-much-do-i-need-to-start providers* building-blocks#what-you-buy-them-in
+companies outside america | what-to-buy*
+are bonds worth it | what-to-buy#do-you-need-them what-to-buy#what-adding-bonds-does what-to-buy#with-bonds building-blocks#bonds
+should i sell when it goes down | our-view#leave-it-alone what-to-buy#it-will-drop-sometimes index#could-i-lose-all-of-it ten-a-day#it-wasnt-a-smooth-ride brokerage#if-you-sell-at-a-loss
+joint account with my husband | brokerage#just-you-or-both-of-you
+who gets my money when i pass away | brokerage#who-gets-it-if-you-die
+how often should i check my account | our-view#leave-it-alone what-to-buy#keeping-your-split
+savings account with good interest | cash* words#high-yield-savings-account
+what does rollover mean | words#rollover traditional-ira#a-rollover-ira-is-the-same-thing accounts#rollover-ira
+can i have iras at two different places | accounts#do-they-all-have-to-be-at-one-company accounts#can-i-have-more-than-one
+both a roth and a 401k | accounts* roth-or-pretax* index#which-account-sounds-like-you
+i put in too much by mistake | accounts#what-if-i-put-money-in-the-wrong-ira
+pay taxes now or when i'm older | roth-or-pretax* accounts#roth-or-traditional roth-ira#is-a-roth-always-better 401k#next-roth-or-pre-tax
+pension | 403b-457b#ill-get-a-pension-do-i-need-this-too
+take a loan from my retirement | 401k#can-i-borrow-from-it
+i have a disability | accounts#able-account
+trust fund | accounts#trust-account utma*
+certificate of deposit | cash#what-about-cds
+robinhood gold | cards* robinhood*
+does schwab charge anything | schwab* providers#full-guides
+open an account at fidelity | fidelity*
+what order should i do things in | accounts#which-to-fill-first first-things* index#five-steps
+do kids pay taxes | kid-roth#do-they-have-to-file-taxes kid-roth#why-start-so-young utma#how-its-taxed kids#who-owns-it-matters
+i lost money on a stock, can i write it off | brokerage#if-you-sell-at-a-loss
+i'm 55 and way behind on saving | 401k#is-anything-different-once-im-50 401k#if-youre-50-or-older simple-ira#if-youre-50-or-older
+how do i get out of a bad fund | etf-or-mutual-fund#should-i-sell-it etf-or-mutual-fund#what-if-its-a-vanguard-index-fund
+when does the irs make me withdraw | traditional-ira#when-you-have-to roth-or-pretax#do-i-ever-have-to-take-the-money-out
+do i have to stay at my job to keep the match | 401k#is-the-match-mine-right-away words#vesting
+warren buffett | our-view#a-famous-bet
+art school tuition | 529* kid-roth#can-it-pay-for-college
+my etsy shop | sep-ira* solo-401k* index#which-account-sounds-like-you
+puts and calls | brokerage#trade-options-or-crypto
+gamestop | buying-limits*
+roth ira | roth-ira* words#roth-ira
+401(k) | 401k*
+vanguard | vanguard*
+hsa | hsa*
+college | 529* kids* kid-roth#can-it-pay-for-college
+etf | etf-or-mutual-fund* building-blocks* words#etf
+trump | trump-account*
+sep | sep-ira*
+fees | fees*
+dividends | dividends*
+
+# Asked by real people on forums, shortened
+should i put my son's savings in a 529 plan or a high-yield savings account | 529* kids* cash*
+which index funds should i pick for my new job's 401k | 401k#pick-the-cheap-index-fund what-to-buy*
+is marcus or another high-yield savings account better | cash* words#high-yield-savings-account
+balance saving for college against saving too much | 529* kids* accounts#if-you-have-kids
+accounts to set up now that i'm about to become a father | kids* trump-account* 529* accounts#if-you-have-kids index#which-account-sounds-like-you
+how should i allocate my monthly investments on a 64k income | all-at-once#youre-investing-from-each-paycheck what-to-buy* accounts#which-to-fill-first roth-or-pretax#what-wed-pick
+split pre-tax and post-tax 401k contributions after a big raise | roth-or-pretax* 401k#choose-roth-or-pre-tax mega-backdoor*
+how does a rollover ira affect a backdoor roth contribution | roth-ira#why-does-an-old-ira-matter traditional-ira#think-before-you-do-it
+can i convert my vanguard traditional ira to a roth | vanguard#wait-then-move-it-to-the-roth traditional-ira#can-i-switch-to-a-roth-later
+is it time to rebalance between us and international funds | what-to-buy* words#rebalancing
+what should i do with my money now that i'm debt-free | first-things* accounts#which-to-fill-first index* all-at-once*
+how should a self-employed couple plan for retirement | sep-ira* solo-401k*
+is a dividend reinvestment strategy a good way to invest for 30 years | dividends* brokerage#reinvest-dividends company#set-it-to-reinvest
+what do people actually do with a roth ira once they retire | roth-ira* dividends#in-retirement-theyre-handy roth-or-pretax#do-i-ever-have-to-take-the-money-out
+is the new roth 401k option worth using | roth-or-pretax* words#roth-401k 401k#choose-roth-or-pre-tax
+how much should i save for a down payment | cash*
+how do roth conversions affect the annual contribution limit | traditional-ira#can-i-switch-to-a-roth-later roth-ira* mega-backdoor#where-the-money-ends-up words#converting
+what happens to my fsa after i quit my job | hsa#do-i-lose-it-at-the-end-of-the-year
+how are taxes handled for part-time contract work | sep-ira* cash#spending-soon solo-401k*
+is an 80k a year college worth it | 529* kids*
+where should i invest 30k i don't need right now | all-at-once* what-to-buy* accounts* brokerage*
+how should i allocate a roth ira and a schwab brokerage account | what-to-buy* schwab* accounts* brokerage*
+what time do t-bill auctions happen and how do i buy them | cash* building-blocks#bonds
+pay down private student loans or other debt first | first-things#pay-off-expensive-debt index#should-i-pay-off-debt-first 401k#im-paying-off-student-loans-do-i-miss-the-match
+is a lump sum roth ira contribution better than spreading it out | all-at-once*
+should i dca into a traditional ira and backdoor it | all-at-once* roth-ira* company#put-money-in-the-traditional-ira
+as a beginner how do i choose 401k investments | 401k#pick-the-cheap-index-fund
+how should i allocate my sign-on bonus | all-at-once* accounts#which-to-fill-first
+what should a couple in their early 30s start doing with 120k income | index* accounts* first-things*
+why are cd rates so much lower than i expected | cash*
+retirement account for my no-employee business | solo-401k* sep-ira*
+taxes after selling stock to buy a house | brokerage*
+how much do i need to retire comfortably | ten-a-day* dividends#what-it-wont-do our-view#what-it-can-add-up-to
+how do i start investing if i feel overwhelmed | index*
+should i contribute to a roth ira, a traditional 401k, or both | accounts* roth-or-pretax*
+how can i catch up if i started saving for retirement late | 401k#is-anything-different-once-im-50 401k#if-youre-50-or-older
+can i retire before 65 | accounts#when-the-order-changes 401k#taking-money-out roth-ira#when-can-i-take-money-out
+where should i keep my emergency savings | cash* words#emergency-fund
+how can i reduce taxes now and in retirement | roth-or-pretax* traditional-ira* accounts*
+make sure my children are financially successful | kids* kid-roth*
+what percentage of my paycheck should i be putting into 401k | 401k#put-in-enough-for-the-whole-match accounts#which-to-fill-first accounts#your-jobs-account-up-to-the-match
+how much should i keep in my savings account | cash*
+what type of funds should i consider as a beginner | what-to-buy* building-blocks*
+what's the difference between roth and traditional | accounts#roth-or-traditional roth-or-pretax* roth-ira* traditional-ira*
+start a roth ira from 0 or keep contributing to my 401k at age 42 | accounts* roth-ira*
+should i max out my 401k | accounts* 401k*
+eligibility requirements to put money into roth | roth-ira*
+should i max my 401k and roth ira with an income of 120k | accounts* roth-or-pretax*
+next step after roth 401k is maxed out | accounts* 401k#already-filled-it mega-backdoor* roth-or-pretax#what-if-i-fill-the-whole-401k
+my employer offered me a 401k but he doesn't match a penny | brokerage#should-i-use-this-instead-of-a-401k-with-no-matc 401k*
+how can i open the roth ira | company#open-a-roth-ira company#open-a-roth-ira-here roth-ira#pick-a-company providers*
+should i max out my hsa before my taxable brokerage account | accounts* hsa*
+should i choose a roth 401k in my 20s | roth-or-pretax*
+i've heard of roth iras but why should i get one | roth-ira*
+should i switch my 401k from pre-tax over to roth | roth-or-pretax* 401k#choose-roth-or-pre-tax
+is it wise to keep adding my paychecks to an index fund rather than my savings | cash* all-at-once* first-things*
+should i invest in an s&p 500 or total us stock index fund | what-to-buy* building-blocks*
+what should i use for my 7 year car investment | cash*
+how to invest your first 500 | index*
+what are index funds and how do i invest in them | building-blocks#index-fund-is-something-else what-to-buy* words#index-fund our-view* index*
+once i hit 2k in my savings should i transfer it to a roth ira | first-things* cash*
+how much should i save for retirement | ten-a-day* accounts#which-to-fill-first 401k#put-in-enough-for-the-whole-match
+whatever an etf is | words#etf etf-or-mutual-fund* building-blocks*
+i took a couple of loans from my 401k | 401k#can-i-borrow-from-it
+switching to a new company, want to start fresh with my 401k | 401k#when-you-leave-the-job 401k#leave-it-there 401k#move-it-to-your-new-jobs-plan 401k#move-it-to-an-ira
+diff between roth and ira | accounts#roth-or-traditional roth-ira* words#roth-ira traditional-ira*
+what kinds of accounts are available for freelancers | sep-ira* solo-401k* index#which-account-sounds-like-you
+how much should freelancers save and by when | sep-ira* solo-401k* cash#spending-soon
+how is a financial planner paid | index#do-i-need-a-financial-adviser fees#where-to-look
+i'm 38 making 150k, should i start pouring money into a roth ira now | roth-ira* accounts*
+started saving at 35, is that late | index#is-now-a-bad-time-to-start ten-a-day#the-early-money-does-the-most our-view#start-early-keep-adding 401k#is-anything-different-once-im-50
+so basically investing in a 401k is investing in the stock market | 401k* building-blocks*
+is a total world stock index fund enough | what-to-buy*
+looking for a high dividend fund | dividends*
+i'm putting in too much, over 24000 not counting the match | 401k#how-much 401k#i-have-two-jobs-do-i-get-two-limits accounts*
+as a foreigner on a work visa what basics should i know about 401ks and roth | 401k* roth-ira* accounts* roth-or-pretax*
+is the ira contribution deadline december 31 or april | roth-ira#last-day-to-add traditional-ira#last-day-to-add roth-ira#how-much-can-i-put-in
+how do i handle taxes on a contract job | sep-ira* cash#spending-soon solo-401k*
+maxed 401k and hsa and no roth ira access, where should i put extra money | accounts* brokerage* mega-backdoor* roth-ira#find-your-door
+i'm 19 and working full time, how do i start investing and choose a retirement plan | index* accounts* roth-ira* ten-a-day#the-early-money-does-the-most
+i'm 18 and ready to invest seriously, how do i choose what to buy | what-to-buy* index*
+how can a student with a part-time job save for veterinary school | 529* cash*
+save for a home down payment | cash*
+my healthcare fsa card was declined | hsa*
+is a 10% 401k contribution with a 3% employer match a good plan | 401k*
+how do i pay off 5,380 in credit card debt | first-things#pay-off-expensive-debt index#should-i-pay-off-debt-first
+will i be taxed twice if i contribute to an ira from my bank account | traditional-ira* company#at-tax-time-mention-form-8606 roth-ira* words#form-8606
+do capital gains tax rates apply to all income in a bracket | brokerage* accounts#what-the-tax-adds-up-to words#capital-gain
+my parents are gifting me 45k for a down payment | kids#how-much-can-i-give-without-paperwork cash* all-at-once*
+401k calculator that includes after-tax contributions | mega-backdoor*
+can i use trust funds from a deceased parent's account | accounts#trust-account accounts#inherited-ira
+which accounts should i be maxing out first | accounts*
+what should i buy in a roth ira, another target date fund? | what-to-buy* 401k#pick-the-cheap-index-fund company#buy-your-fund
+why not max out your 401k first | accounts* 401k*
+22 years old with 70k cash, is dropping 40k into vtsax a mistake | all-at-once* what-to-buy* cash*
+i don't see the benefit of a 529 over an index fund account | 529* kids*
+i'm in my early 20s with 10k, what's the best way to start investing | index* all-at-once* accounts* ten-a-day#the-early-money-does-the-most
+what should i do with my next dollar | accounts* first-things*
+i want to start a brokerage account but i'm not sure where to start | brokerage* providers* index*
+my savings account rate dropped, time to move | cash*
+i no longer want to own a home, invest my savings in a brokerage account | brokerage* all-at-once* cash*
+emergency fund in a taxable brokerage account | cash*
+goal is 3 million in savings and retire early | accounts#when-the-order-changes ten-a-day*
+am i ready to start investing | first-things* index* cash*
+trying to save for a home, pay down debt and invest at the same time | first-things* cash* accounts*
+received a 121k inheritance and unsure what to do | all-at-once*
+should i invest equally in a 401k, etfs and an hsa | accounts*
+first time investor, what will i pay taxes on next year | brokerage* dividends#in-a-regular-account
+will the brokerage keep track of my cost basis | brokerage#at-tax-time etf-or-mutual-fund#will-i-be-taxed-twice
+do you pay federal income tax on mutual funds | etf-or-mutual-fund* brokerage*
+how do you minimize capital gains tax | brokerage* accounts#what-the-tax-adds-up-to etf-or-mutual-fund*
+what is best to buy, mutual funds or etfs | etf-or-mutual-fund* building-blocks*
+how are my investments taxed | brokerage* accounts*
+are etf dividends taxed | dividends* brokerage#dont-chase-dividends etf-or-mutual-fund#do-etfs-get-rid-of-tax-completely
+if i sell one fund to buy another do i still pay taxes | brokerage* etf-or-mutual-fund#should-i-sell-it dividends#switch-inside-an-ira-if-you-can
+what is the difference between an etf and a stock | building-blocks* words#etf
+can you get rich from investing in etfs | ten-a-day* our-view* index*
+solo 401k or sep ira to lower taxable income from consulting | solo-401k* sep-ira*
+i earned 40,000 as a freelance consultant, what kind of retirement account is best | solo-401k* sep-ira*
+i made some money on freelance writing projects, can i set up a retirement plan | sep-ira* solo-401k*
+can i make roth contributions to a sep ira | sep-ira#is-there-a-roth-version
+do i need to make my contribution by december 31 | roth-ira#last-day-to-add traditional-ira#last-day-to-add sep-ira#last-day-to-add solo-401k#last-day-to-add 401k#last-day-to-add hsa#last-day-to-add 529#last-day-to-add trump-account#last-day-to-add kid-roth#last-day-to-add
+
+# Words the pages never use
+i'm a sculptor | sep-ira* solo-401k* index#which-account-sounds-like-you
+i got sacked | 401k#when-you-leave-the-job 401k#leave-it-there 401k#move-it-to-your-new-jobs-plan 401k#move-it-to-an-ira cash#emergency-fund
+i was made redundant | 401k#when-you-leave-the-job 401k#leave-it-there 401k#move-it-to-your-new-jobs-plan 401k#move-it-to-an-ira cash#emergency-fund
+my granddaughter just arrived | kids* trump-account* 529* utma*
+expecting twins | kids* trump-account* 529*
+i'm a paramedic for the county | 403b-457b* index#which-account-sounds-like-you
+my wages are tiny | accounts#new-in-2027-the-savers-match index#how-much-do-i-need-to-start ten-a-day#any-amount-works-the-same-way roth-or-pretax#can-pre-tax-help-on-a-low-income
+physician invoice | hsa*
+orthodontist | hsa*
+my physician sent an invoice | hsa*
+purchasing an automobile | cash*
+getting hitched next spring | cash* brokerage#just-you-or-both-of-you
+my wife and i want to do this as a team | brokerage#just-you-or-both-of-you
+cello lessons side business | sep-ira* solo-401k*
+i make pottery | sep-ira* solo-401k*
+i knit and sell scarves | sep-ira* solo-401k* kid-roth*
+my teenager has a paper route | kid-roth*
+my nephew shovels snow for neighbors | kid-roth*
+is it like a casino | index#could-i-lose-all-of-it our-view*
+wall street is tanking | what-to-buy#it-will-drop-sometimes our-view#leave-it-alone ten-a-day#it-wasnt-a-smooth-ride index#could-i-lose-all-of-it
+i panicked | our-view#leave-it-alone index#could-i-lose-all-of-it what-to-buy#it-will-drop-sometimes ten-a-day#it-wasnt-a-smooth-ride
+rich uncle left me cash | all-at-once* accounts#inherited-ira
+i won the lottery | all-at-once*
+funeral | brokerage#who-gets-it-if-you-die accounts#inherited-ira
+who inherits it | brokerage#who-gets-it-if-you-die roth-or-pretax#do-i-ever-have-to-take-the-money-out
+my landlord wants first and last month | cash*
+furnace died | cash*
+vet bill for the dog | cash* first-things*
+shares in japanese and german companies | what-to-buy*
+i owe the bank a lot | first-things#pay-off-expensive-debt index#should-i-pay-off-debt-first
+my plastic is maxed out | first-things#pay-off-expensive-debt cards*
+which firm is the most honest | providers* buying-limits*
+the salesman at my bank keeps calling | index#do-i-need-a-financial-adviser accounts#annuity 403b-457b#watch-out-for-annuities fees*
+i'm hopeless at math | index*
+what does it all mean, this lingo | words*
+nurse at a clinic | 403b-457b*
+i work at a gallery | 403b-457b* 401k* index#which-account-sounds-like-you
+my niece starts kindergarten soon | 529* kids* utma*
+apprentice plumber school | 529*
+i'd like some of it back before i'm elderly | roth-ira#when-can-i-take-money-out roth-ira#taking-money-out accounts#when-the-order-changes brokerage*

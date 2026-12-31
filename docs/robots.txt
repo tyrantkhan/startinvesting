@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search.json
+Disallow: /search-model.json
+
+Sitemap: https://startinvesting.guide/sitemap.xml

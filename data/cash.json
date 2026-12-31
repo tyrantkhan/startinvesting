@@ -1,0 +1,15 @@
+{
+  "checked": "late December 2026",
+  "checking": 0.07,
+  "savings": 0.43,
+  "bankMoneyMarket": 0.64,
+  "highYield": 4,
+  "highYieldRange": "3.5% to 4.5%",
+  "moneyFund": 4,
+  "companies": [
+    ["vanguard", "Goes into a money market fund for you: VMFXX, paying 4.16%", "Nothing"],
+    ["fidelity", "Usually goes into a money market fund for you: SPAXX, paying 3.81%", "Check that your \"core position\" says SPAXX"],
+    ["schwab", "Earns 0.01%", "Buy SWVXX yourself, paying 4.05%. Sell it when you need the cash"],
+    ["robinhood", "Earns nothing", "Keep it somewhere else. The Gold plan pays 3.75%, but costs $5 a month and leaves out IRAs"]
+  ]
+}
